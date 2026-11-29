@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{aa9921f2-da8c-4073-b616-7cd536be5b9f}</ProjectGuid>
+    <RootNamespace>spotify</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+    <Import Project="..\..\..\..\msbuild\AutoCore.props" />
+    <Import Project="..\..\..\..\msbuild\ComponentRuntime.props" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <TargetName>spotify_ac</TargetName>
+  </PropertyGroup>
+  <PropertyGroup Label="Vcpkg">
+    <VcpkgApplocalDeps>false</VcpkgApplocalDeps>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpplatest</LanguageStandard>
+      <LanguageStandard_C>stdclatest</LanguageStandard_C>
+      <ScanSourceForModuleDependencies>true</ScanSourceForModuleDependencies>
+      <EnableModules>true</EnableModules>
+      <BuildStlModules>true</BuildStlModules>
+      <Optimization>MaxSpeed</Optimization>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>libcurl.lib;cpr.lib;civetweb.lib;civetweb-cpp.lib;bcrypt.lib;auto_core.lib;sqlite3.lib;Shell32.lib;$(CoreLibraryDependencies);%(AdditionalDependencies)</AdditionalDependencies>
+      <ProgramDatabaseFile>$(AutoCoreSymbolsDir)$(TargetName).pdb</ProgramDatabaseFile>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\..\core\system\clipboard.ixx" />
+    <ClCompile Include="..\..\..\core\formatting\clock.ixx" />
+    <ClCompile Include="..\..\..\core\component\component.ixx" />
+    <ClCompile Include="..\..\..\core\config\ini.ixx" />
+    <ClCompile Include="..\..\..\core\config\logging_config.ixx" />
+    <ClCompile Include="..\..\..\core\formatting\encoding.ixx" />
+    <ClCompile Include="..\..\..\core\diagnostics\error.ixx" />
+    <ClCompile Include="..\..\..\core\formatting\formatting.ixx" />
+    <ClCompile Include="..\..\..\core\system\keyboard.ixx" />
+    <ClCompile Include="..\..\..\core\config\paths.ixx" />
+    <ClCompile Include="..\..\..\core\system\pipes.ixx" />
+    <ClCompile Include="..\..\..\core\system\process.ixx" />
+    <ClCompile Include="..\..\..\core\system\shell.ixx" />
+    <ClCompile Include="..\shared\spotify_protocol.ixx" />
+    <ClCompile Include="..\shared\application_data.ixx" />
+    <ClCompile Include="..\shared\token_store.ixx" />
+    <ClCompile Include="..\shared\devices_protocol.ixx" />
+    <ClCompile Include="..\db\spotify_sqlite.ixx" />
+    <ClCompile Include="..\db\spotify_sqlite.cxx" />
+    <ClCompile Include="..\..\..\shared\protocols\component_protocol.ixx" />
+    <ClCompile Include="..\..\..\shared\command_registry.ixx" />
+    <ClCompile Include="..\..\..\core\system\thread.ixx" />
+    <ClCompile Include="..\..\..\core\taskbar\core_taskbar.ixx" />
+    <ClCompile Include="spotify_auth.cxx" />
+    <ClCompile Include="spotify_client.cxx" />
+    <ClCompile Include="spotify_client.ixx" />
+    <ClCompile Include="spotify_commands.cxx" />
+    <ClCompile Include="spotify_devices.cxx" />
+    <ClCompile Include="spotify_db_client.ixx" />
+    <ClCompile Include="spotify_db_client.cxx" />
+    <ClCompile Include="spotify_history.cxx" />
+    <ClCompile Include="spotify_http.ixx" />
+    <ClCompile Include="spotify_playback.cxx" />
+    <ClCompile Include="spotify_track.cxx" />
+    <ClCompile Include="spotify_monitor.ixx" />
+    <ClCompile Include="spotify_windows.cxx" />
+    <ClCompile Include="spotify_registry.ixx" />
+    <ClCompile Include="spotify_registry.cxx" />
+    <ClCompile Include="spotify_registry_default.cxx" />
+    <ClCompile Include="spotify_pipe.ixx" />
+    <ClCompile Include="spotify_pipe.cxx" />
+    <ClCompile Include="..\shared\data_directory.ixx" />
+    <ClCompile Include="..\shared\defaults.ixx" />
+    <ClCompile Include="..\shared\song_template.ixx" />
+    <ClCompile Include="..\shared\song_catalog.ixx" />
+    <ClCompile Include="..\..\..\shared\component_dispatch.ixx" />
+    <ClCompile Include="..\..\..\shared\components_editor_request.ixx" />
+    <ClCompile Include="..\..\..\shared\config_menu.ixx" />
+    <ClCompile Include="..\..\..\shared\component_settings.ixx" />
+    <ClCompile Include="..\oauth\spotify_oauth.ixx" />
+    <ClCompile Include="..\oauth\spotify_oauth.cxx" />
+    <ClCompile Include="..\config\main.cxx">
+      <ObjectFileName>$(IntDir)spotify_config_main.obj</ObjectFileName>
+      <ModuleDependenciesFile>$(IntDir)spotify_config_main.module.json</ModuleDependenciesFile>
+    </ClCompile>
+    <ClCompile Include="..\editor\main.cxx">
+      <ObjectFileName>$(IntDir)spotify_editor_main.obj</ObjectFileName>
+      <ModuleDependenciesFile>$(IntDir)spotify_editor_main.module.json</ModuleDependenciesFile>
+    </ClCompile>
+    <ClCompile Include="..\formatter\main.cxx">
+      <ObjectFileName>$(IntDir)spotify_formatter_main.obj</ObjectFileName>
+      <ModuleDependenciesFile>$(IntDir)spotify_formatter_main.module.json</ModuleDependenciesFile>
+    </ClCompile>
+    <ClCompile Include="..\oauth\main.cxx">
+      <ObjectFileName>$(IntDir)spotify_oauth_main.obj</ObjectFileName>
+      <ModuleDependenciesFile>$(IntDir)spotify_oauth_main.module.json</ModuleDependenciesFile>
+    </ClCompile>
+    <ClCompile Include="..\settings\main.cxx">
+      <ObjectFileName>$(IntDir)spotify_settings_main.obj</ObjectFileName>
+      <ModuleDependenciesFile>$(IntDir)spotify_settings_main.module.json</ModuleDependenciesFile>
+    </ClCompile>
+    <ClCompile Include="dispatch.cxx" />
+    <ClCompile Include="main.cxx">
+      <ObjectFileName>$(IntDir)spotify_runtime_main.obj</ObjectFileName>
+      <ModuleDependenciesFile>$(IntDir)spotify_runtime_main.module.json</ModuleDependenciesFile>
+    </ClCompile>
+    <ClCompile Include="spotify_component.ixx" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="..\..\..\resources\resource.rc">
+      <PreprocessorDefinitions>AC_VERSIONINFO;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="TESTING.md" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

@@ -1,0 +1,11 @@
+Copyright © 2026 - Djdinn Dev
+
+Anyone is free to use, copy, modify, and distribute Auto Core.
+
+Auto Core is designed to be configured, customized, and extended by users.
+
+Disclaimer
+
+This software registers a low-level keyboard hook and relies on the proper operation and configuration of Windows 11.
+
+It is provided as-is, without warranty, and may not function correctly if Windows or Auto Core is damaged or misconfigured.

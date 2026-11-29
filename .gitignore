@@ -1,0 +1,76 @@
+# Build outputs (plain names also ignore machine-local directory symlinks).
+# Published binaries in /bin/app and /bin/components are tracked.
+# Other bin/ directories stay ignored.
+bin/
+!/bin/
+!/bin/**
+!third_party/
+!third_party/*/
+!third_party/*/bin/
+!third_party/*/bin/**
+obj/
+obj
+out/
+out
+Debug/
+Release/
+x64/
+x86/
+
+# Compiled binaries and debug symbols
+*.exe
+!/bin/app/*.exe
+!/bin/components/*.exe
+*.pdb
+*.obj
+*.ilk
+*.aps
+
+# Leftover generated core outputs if an older layout still has them
+# (vendored third-party .lib files stay under third_party/<dep>/lib).
+# Disposable intermediates are obj/. Canonical auto_core.dll and
+# auto_core.lib live in lib/. The published auto_core.dll lives in
+# tracked bin/app/.
+# Do not ignore lib/ or *.dll. dist/ is the ignored local installation.
+# Developer scripts under scripts/ stay tracked.
+*.exp
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+
+# Windows system files
+Thumbs.db
+Desktop.ini
+
+# Editor/IDE settings and per-user Visual Studio state
+.vs/
+.vs
+*.suo
+*.vcxproj.user
+.vscode/
+.idea/
+
+# Precompiled-header intermediates
+ipch/
+
+# Environment/secrets
+.env
+.env.*
+
+*.db
+
+# Local overlays kept on this machine; not part of a public clone
+*.local.ixx
+*.local.ini
+
+# Runtime output (exes, DLLs, live config, local data)
+dist/
+dev/
+
+# Linker program databases (developer symbols; not part of dist/)
+symbols/
+
+# Release folder not tracked
+release/

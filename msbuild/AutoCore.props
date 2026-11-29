@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Label="UserMacros">
+    <AutoCoreRootDir>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\'))</AutoCoreRootDir>
+    <AutoCoreAppDir>$(AutoCoreRootDir)app\</AutoCoreAppDir>
+    <AutoCoreIntDir>$(AutoCoreRootDir)obj\</AutoCoreIntDir>
+    <AutoCoreLibDir>$(AutoCoreRootDir)lib\</AutoCoreLibDir>
+    <AutoCoreThirdPartyDir>$(AutoCoreRootDir)third_party\</AutoCoreThirdPartyDir>
+    <AutoCoreMacroDir>$(AutoCoreAppDir)core\include\</AutoCoreMacroDir>
+    <AutoCoreDistDir>$(AutoCoreRootDir)dist\</AutoCoreDistDir>
+    <AutoCoreBinDir>$(AutoCoreRootDir)bin\</AutoCoreBinDir>
+    <AutoCoreBinAppDir>$(AutoCoreBinDir)app\</AutoCoreBinAppDir>
+    <AutoCoreBinComponentsDir>$(AutoCoreBinDir)components\</AutoCoreBinComponentsDir>
+    <AutoCoreSymbolsDir>$(AutoCoreRootDir)symbols\</AutoCoreSymbolsDir>
+    <AutoCoreVendorIncludes>$(AutoCoreThirdPartyDir)civetweb\include;$(AutoCoreThirdPartyDir)cpr\include;$(AutoCoreThirdPartyDir)curl\include;$(AutoCoreThirdPartyDir)dbghelp\include;$(AutoCoreThirdPartyDir)json\include;$(AutoCoreThirdPartyDir)sqlite3\include;$(AutoCoreThirdPartyDir)taglib\include;$(AutoCoreThirdPartyDir)zlib\include</AutoCoreVendorIncludes>
+    <AutoCoreVendorLibraries>$(AutoCoreThirdPartyDir)civetweb\lib;$(AutoCoreThirdPartyDir)cpr\lib;$(AutoCoreThirdPartyDir)curl\lib;$(AutoCoreThirdPartyDir)sqlite3\lib;$(AutoCoreThirdPartyDir)taglib\lib;$(AutoCoreThirdPartyDir)zlib\lib</AutoCoreVendorLibraries>
+  </PropertyGroup>
+  <PropertyGroup>
+    <IntDir>$(AutoCoreIntDir)$(ProjectName)\</IntDir>
+    <OutDir Condition="'$(ConfigurationType)'=='Application'">$(AutoCoreBinAppDir)</OutDir>
+    <OutDir Condition="'$(ConfigurationType)'=='DynamicLibrary'">$(AutoCoreLibDir)</OutDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalIncludeDirectories>$(AutoCoreMacroDir);$(AutoCoreVendorIncludes);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <AdditionalLibraryDirectories>$(AutoCoreLibDir);$(AutoCoreVendorLibraries);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <BuildMacro Include="AutoCoreRootDir">
+      <Value>$(AutoCoreRootDir)</Value>
+      <EnvironmentVariable>true</EnvironmentVariable>
+    </BuildMacro>
+    <BuildMacro Include="AutoCoreAppDir">
+      <Value>$(AutoCoreAppDir)</Value>
+      <EnvironmentVariable>true</EnvironmentVariable>
+    </BuildMacro>
+    <BuildMacro Include="AutoCoreIntDir">
+      <Value>$(AutoCoreIntDir)</Value>
+      <EnvironmentVariable>true</EnvironmentVariable>
+    </BuildMacro>
+    <BuildMacro Include="AutoCoreLibDir">
+      <Value>$(AutoCoreLibDir)</Value>
+      <EnvironmentVariable>true</EnvironmentVariable>
+    </BuildMacro>
+    <BuildMacro Include="AutoCoreThirdPartyDir">
+      <Value>$(AutoCoreThirdPartyDir)</Value>
+      <EnvironmentVariable>true</EnvironmentVariable>
+    </BuildMacro>
+    <BuildMacro Include="AutoCoreMacroDir">
+      <Value>$(AutoCoreMacroDir)</Value>
+      <EnvironmentVariable>true</EnvironmentVariable>
+    </BuildMacro>
+    <BuildMacro Include="AutoCoreDistDir">
+      <Value>$(AutoCoreDistDir)</Value>
+      <EnvironmentVariable>true</EnvironmentVariable>
+    </BuildMacro>
+    <BuildMacro Include="AutoCoreBinDir">
+      <Value>$(AutoCoreBinDir)</Value>
+      <EnvironmentVariable>true</EnvironmentVariable>
+    </BuildMacro>
+    <BuildMacro Include="AutoCoreBinAppDir">
+      <Value>$(AutoCoreBinAppDir)</Value>
+      <EnvironmentVariable>true</EnvironmentVariable>
+    </BuildMacro>
+    <BuildMacro Include="AutoCoreBinComponentsDir">
+      <Value>$(AutoCoreBinComponentsDir)</Value>
+      <EnvironmentVariable>true</EnvironmentVariable>
+    </BuildMacro>
+    <BuildMacro Include="AutoCoreSymbolsDir">
+      <Value>$(AutoCoreSymbolsDir)</Value>
+      <EnvironmentVariable>true</EnvironmentVariable>
+    </BuildMacro>
+  </ItemGroup>
+  <Target Name="CopyDistRuntimeDlls" AfterTargets="Link" BeforeTargets="PostBuildEvent">
+    <PropertyGroup>
+      <_AutoCoreOutDirFull>$([System.IO.Path]::GetFullPath('$(OutDir)'))</_AutoCoreOutDirFull>
+      <_AutoCoreBinAppDirFull>$([System.IO.Path]::GetFullPath('$(AutoCoreBinAppDir)'))</_AutoCoreBinAppDirFull>
+      <_AutoCoreBinComponentsDirFull>$([System.IO.Path]::GetFullPath('$(AutoCoreBinComponentsDir)'))</_AutoCoreBinComponentsDirFull>
+    </PropertyGroup>
+    <Copy SourceFiles="$(AutoCoreLibDir)auto_core.dll" DestinationFolder="$(OutDir)" SkipUnchangedFiles="false" OverwriteReadOnlyFiles="true" Condition="'$(ConfigurationType)'=='Application' AND '$(_AutoCoreOutDirFull)' != '$(_AutoCoreBinAppDirFull)' AND '$(_AutoCoreOutDirFull)' != '$(_AutoCoreBinComponentsDirFull)'" />
+  </Target>
+</Project>

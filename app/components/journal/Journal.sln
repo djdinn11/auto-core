@@ -1,0 +1,28 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37531.7 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "journal", "runtime\journal.vcxproj", "{FA201DEF-C37E-4214-92EB-C47B1422FFDE}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "journal_tests", "tests\journal_tests.vcxproj", "{D19F4C72-8A05-4E3B-B6D1-7C2A9E5F1038}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x64 = Debug|x64
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{FA201DEF-C37E-4214-92EB-C47B1422FFDE}.Debug|x64.ActiveCfg = Debug|x64
+		{FA201DEF-C37E-4214-92EB-C47B1422FFDE}.Debug|x64.Build.0 = Debug|x64
+		{FA201DEF-C37E-4214-92EB-C47B1422FFDE}.Release|x64.ActiveCfg = Release|x64
+		{FA201DEF-C37E-4214-92EB-C47B1422FFDE}.Release|x64.Build.0 = Release|x64
+		{D19F4C72-8A05-4E3B-B6D1-7C2A9E5F1038}.Debug|x64.ActiveCfg = Release|x64
+		{D19F4C72-8A05-4E3B-B6D1-7C2A9E5F1038}.Release|x64.ActiveCfg = Release|x64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {C8E14A70-2B65-4D19-9F31-6A0D5E8C1B47}
+	EndGlobalSection
+EndGlobal
