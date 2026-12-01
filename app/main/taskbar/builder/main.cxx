@@ -1281,7 +1281,10 @@ namespace {
         (void)_getch();
     }
 
-    int run_setup_application(const std::string_view key) {
+    int run_setup_application(
+        const std::string_view key,
+        const bool maps_only
+    ) {
         if (!application_key_token(key)) {
             std::cerr
                 << "Usage: auto_core_taskbar.exe --setup-application "
@@ -1298,7 +1301,7 @@ namespace {
         const ToolConfiguration configuration = default_configuration();
         const int built = generate_maps_with_com(configuration, false);
         int cache = 0;
-        if (built == 0) {
+        if (built == 0 && !maps_only) {
             cache = launch_cache_refresh();
             if (cache != 0) {
                 std::cout << "winkey_map.cache was not refreshed." << std::endl;
@@ -1337,14 +1340,16 @@ namespace {
 
 namespace ac::taskbar_app::builder {
 
-int setup_application(const std::string_view key) {
+int setup_application(const std::string_view key, const bool maps_only) {
     ac::shell::set_process_app_user_model_id();
     taskbar_builder.log_info(
-        "auto_core_taskbar.exe --setup-application {} started",
+        maps_only
+            ? "auto_core_taskbar.exe --setup-application {} --maps-only started"
+            : "auto_core_taskbar.exe --setup-application {} started",
         key
     );
     try {
-        return run_setup_application(key);
+        return run_setup_application(key, maps_only);
     }
     catch (const std::exception& error) {
         taskbar_builder.print(

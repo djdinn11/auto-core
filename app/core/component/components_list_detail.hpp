@@ -62,6 +62,11 @@ namespace ac::config::components_list {
     inline constexpr std::wstring_view writer_executable_filename =
         L"auto_core_writer.exe";
 
+    /** List name supplied only by `app\auto_core_taskbar.exe`. */
+    inline constexpr std::string_view taskbar_name = "taskbar";
+    inline constexpr std::wstring_view taskbar_executable_filename =
+        L"auto_core_taskbar.exe";
+
     /**
      * \brief Classifies one name from an already loaded parse.
      *
@@ -144,6 +149,23 @@ namespace ac::config::components_list {
     }
 
     /**
+     * \brief Whether `app\auto_core_taskbar.exe` can supply the `taskbar` key.
+     *
+     * `taskbar_ac.exe` is not a source for that key.
+     */
+    [[nodiscard]]
+    inline bool taskbar_executable_present(
+        const std::filesystem::path& app_directory
+    ) {
+        std::error_code error;
+        const bool present = std::filesystem::is_regular_file(
+            app_directory / taskbar_executable_filename,
+            error
+        );
+        return !error && present;
+    }
+
+    /**
      * \brief Automatic merge switch from an already loaded list parse.
      *
      * A missing name, a missing list, or an unreadable list stays on.
@@ -157,6 +179,22 @@ namespace ac::config::components_list {
             return true;
         }
         return std::ranges::find(result.enabled, log_merger_name) !=
+            result.enabled.end();
+    }
+
+    /**
+     * \brief Whether runtime activation reads `winkey_map.cache`.
+     *
+     * A missing name, a missing list, or an unreadable list stays on.
+     * Blank or `on` is on. `off` and a malformed value are off. The taskbar
+     * authority still runs when this is off.
+     */
+    [[nodiscard]]
+    inline bool winkey_cache_from_list(const ParseResult& result) noexcept {
+        if (!result.ok || !name_is_listed(result, taskbar_name)) {
+            return true;
+        }
+        return std::ranges::find(result.enabled, taskbar_name) !=
             result.enabled.end();
     }
 
@@ -188,6 +226,15 @@ namespace ac::config::components_list {
     ) {
         if (writer_executable_present(app_directory)) {
             record_unique(names, writer_name);
+        }
+    }
+
+    inline void record_taskbar_if_present(
+        std::vector<std::string>& names,
+        const std::filesystem::path& app_directory
+    ) {
+        if (taskbar_executable_present(app_directory)) {
+            record_unique(names, taskbar_name);
         }
     }
 

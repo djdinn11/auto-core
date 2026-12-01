@@ -433,10 +433,11 @@ export namespace ac::taskbar {
     /**
      * \brief Activates one application from its map and the WinKey cache.
      *
-     * Reads `data/taskbar/applications/<application_key>.map` and
-     * `winkey_map.cache` on every call. A missing map records `command` as
-     * pending when that name is not empty, then starts
-     * `auto_core_taskbar.exe --setup-application` and returns. A one-shot
+     * Reads `data/taskbar/applications/<application_key>.map` on every call.
+     * Reads `winkey_map.cache` unless `components.list` sets `taskbar` off.
+     * A missing `taskbar` line reads the cache. A missing map starts
+     * `auto_core_taskbar.exe --setup-application` and returns. `taskbar` off
+     * adds `--maps-only`, so that setup does not refresh the cache. A one-shot
      * map sends Win+position when the cache has a slot. With no slot, a
      * `::runtime::` window path reports that runtime resolution is
      * unimplemented. A cycle map with a slot and at least two matching

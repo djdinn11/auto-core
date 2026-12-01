@@ -26,7 +26,7 @@ namespace ac::taskbar_app::settings {
 
 namespace ac::taskbar_app::builder {
     int run(int argc, char* argv[]);
-    int setup_application(std::string_view key);
+    int setup_application(std::string_view key, bool maps_only);
 }
 
 namespace {
@@ -97,7 +97,7 @@ void print_usage() {
     std::cerr
         << "Usage: auto_core_taskbar.exe [--run [runtime arguments] | --settings | "
         << "--builder [builder arguments] | "
-        << "--setup-application <application_key> | "
+        << "--setup-application <application_key> [--maps-only] | "
         << "--config [config arguments]]\n";
 }
 
@@ -120,11 +120,13 @@ int main(int argc, char* argv[]) {
 
     if (argc > 1 && argv != nullptr && argv[1] != nullptr &&
         std::string_view {argv[1]} == "--setup-application") {
-        if (argc != 3 || argv[2] == nullptr) {
+        const bool maps_only = argc == 4 && argv[3] != nullptr &&
+            std::string_view {argv[3]} == "--maps-only";
+        if (argv[2] == nullptr || (argc != 3 && !maps_only)) {
             print_usage();
             return 1;
         }
-        return ac::taskbar_app::builder::setup_application(argv[2]);
+        return ac::taskbar_app::builder::setup_application(argv[2], maps_only);
     }
 
     auto command = ac::component_dispatch::parse(argc, argv);

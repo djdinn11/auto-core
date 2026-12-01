@@ -11,6 +11,7 @@ module;
 #include <shobjidl.h>
 #include <wrl/client.h>
 #include "activation_catalog_description.hpp"
+#include "../component/components_list_detail.hpp"
 
 module auto_core.taskbar;
 
@@ -511,6 +512,15 @@ namespace {
         return replace_positions_cache(config);
     }
 
+    [[nodiscard]]
+    bool winkey_cache_runtime_enabled() {
+        return ac::config::components_list::winkey_cache_from_list(
+            ac::config::components_list::load(
+                ac::paths::components_list_file()
+            )
+        );
+    }
+
     Configuration load_configuration() {
         Configuration config;
         std::ifstream input(ac::paths::taskbar_policy_file());
@@ -544,7 +554,9 @@ namespace {
             }
         }
         load_taskbar_applications(config);
-        load_positions_cache(config);
+        if (winkey_cache_runtime_enabled()) {
+            load_positions_cache(config);
+        }
         return config;
     }
 
@@ -1054,7 +1066,7 @@ namespace {
         }
     }
 
-    void calculate_and_publish() {
+    void calculate_and_publish(const bool replace_cache) {
         const auto calculated = calculate_first_ten();
         if (!calculated) {
             ac::error::log(std::format(
@@ -1071,14 +1083,16 @@ namespace {
                 authority_configuration,
                 std::move(*calculated)
             );
-            store_cached_positions(authority_configuration, *snapshot);
-            (void)write_positions_cache(authority_configuration);
+            if (replace_cache) {
+                store_cached_positions(authority_configuration, *snapshot);
+                (void)write_positions_cache(authority_configuration);
+            }
             publish(std::move(snapshot));
         }
         calculation_running.store(false);
     }
 
-    bool start_calculation() {
+    bool start_calculation(const bool replace_cache) {
         bool expected = false;
         if (!calculation_running.compare_exchange_strong(expected, true)) {
             return false;
@@ -1086,7 +1100,7 @@ namespace {
 
         std::scoped_lock lock(authority_threads_mutex);
         if (calculation_thread.joinable()) calculation_thread.join();
-        calculation_thread = std::thread(calculate_and_publish);
+        calculation_thread = std::thread(calculate_and_publish, replace_cache);
         return true;
     }
 
@@ -1341,7 +1355,10 @@ namespace {
         }
     }
 
-    void launch_setup_application(const std::string_view key) {
+    void launch_setup_application(
+        const std::string_view key,
+        const bool maps_only
+    ) {
         const auto executable =
             ac::paths::app_directory() / "auto_core_taskbar.exe";
         std::error_code error;
@@ -1356,6 +1373,9 @@ namespace {
         command += executable.wstring();
         command += L"\" --setup-application ";
         command.append(key.begin(), key.end());
+        if (maps_only) {
+            command += L" --maps-only";
+        }
         STARTUPINFOW startup {};
         startup.cb = sizeof(startup);
         PROCESS_INFORMATION process {};
@@ -2004,17 +2024,19 @@ namespace ac::taskbar {
             return true;
         }
 
+        const bool use_cache = winkey_cache_runtime_enabled();
         authority_configuration = load_configuration();
         server_thread = std::thread(run_server);
 
-        if (authority_configuration.mode == Mode::cache &&
+        if (use_cache &&
+            authority_configuration.mode == Mode::cache &&
             !authority_configuration.fallback_positions.empty()) {
             publish(configured_snapshot(
                 authority_configuration, SnapshotSource::configured
             ));
             return true;
         }
-        return start_calculation();
+        return start_calculation(use_cache);
     }
 
     bool wait_for_initial_snapshot(const std::chrono::milliseconds timeout) {
@@ -2027,7 +2049,7 @@ namespace ac::taskbar {
 
     bool request_refresh() {
         if (!authority_running.load()) return false;
-        return start_calculation();
+        return start_calculation(true);
     }
 
     void stop_authority() noexcept {
@@ -2329,6 +2351,7 @@ namespace ac::taskbar {
             return;
         }
 
+        const bool use_cache = winkey_cache_runtime_enabled();
         const auto path = ac::paths::taskbar_applications_directory() /
             (key + ".map");
         std::error_code error;
@@ -2341,7 +2364,7 @@ namespace ac::taskbar {
             return;
         }
         if (!present) {
-            launch_setup_application(key);
+            launch_setup_application(key, !use_cache);
             return;
         }
         {
@@ -2367,7 +2390,9 @@ namespace ac::taskbar {
             return;
         }
 
-        load_positions_cache(config);
+        if (use_cache) {
+            load_positions_cache(config);
+        }
         const auto slot = config.fallback_positions.find(key);
         const bool has_slot =
             slot != config.fallback_positions.end() && slot->second.valid();

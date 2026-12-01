@@ -44,6 +44,9 @@ std::filesystem::path component_ini_path(const std::string_view name) {
     if (name == list::writer_name) {
         return ac::paths::writer_config_file();
     }
+    if (name == list::taskbar_name) {
+        return ac::paths::taskbar_policy_file();
+    }
     return ac::paths::component_config_file(name);
 }
 
@@ -146,24 +149,31 @@ bool is_log_merger(const std::string_view name) noexcept {
 }
 
 /**
- * \brief `*_ac.exe` names, plus `log_merger` when it can be offered or is saved.
+ * \brief `*_ac.exe` names, plus `log_merger` and `taskbar` when offered or saved.
  *
- * The helper offers a new line. A saved line stays in this vector when the
- * helper is missing, so `remove_missing_components` does not drop it.
+ * Each helper offers a new line. A saved line stays in this vector when its
+ * executable is missing, so `remove_missing_components` does not drop it.
+ * `writer` is offered only while `auto_core_writer.exe` is present.
  */
 [[nodiscard]]
 std::vector<std::string> sync_names(const catalog::Document& document) {
     auto names = list::discover_ac_executables(
         ac::paths::component_executable_directory()
     );
-    const bool saved = catalog::listed(document, list::log_merger_name);
-    const bool offer = list::log_merger_helper_present(
+    const bool merger_saved = catalog::listed(document, list::log_merger_name);
+    const bool merger_offer = list::log_merger_helper_present(
         ac::paths::app_directory()
     );
-    if (saved || offer) {
+    if (merger_saved || merger_offer) {
         list::record_unique(names, list::log_merger_name);
     }
     list::record_writer_if_present(names, ac::paths::app_directory());
+    if (catalog::listed(document, list::taskbar_name)) {
+        list::record_unique(names, list::taskbar_name);
+    }
+    else {
+        list::record_taskbar_if_present(names, ac::paths::app_directory());
+    }
     return names;
 }
 
@@ -319,6 +329,11 @@ int set_explicit_state(const std::string_view name, const bool enabled) {
         if (name == list::writer_name) {
             components_editor.print(
                 "config/writer.ini is missing. components.list was not modified."
+            );
+        }
+        else if (name == list::taskbar_name) {
+            components_editor.print(
+                "config/taskbar_policy.ini is missing. components.list was not modified."
             );
         }
         else {

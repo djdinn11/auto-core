@@ -1935,10 +1935,10 @@ ac::main::components::Session ac::main::components::initialize() {
         if (name == "logger") {
             continue;
         }
-        if (name == "taskbar") {
-            auto_core.log_info(
-                "Ignoring components.list entry taskbar. "
-                "auto_core_taskbar.exe is a Main subsystem."
+        if (name == ac::config::components_list::taskbar_name) {
+            auto_core.log_debug(
+                "components.list entry taskbar does not start a separate "
+                "executable. auto_core_taskbar.exe remains the taskbar authority."
             );
             continue;
         }
